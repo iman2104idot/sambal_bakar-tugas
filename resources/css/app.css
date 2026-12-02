@@ -1,0 +1,280 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+}
+
+/* =========================
+   NAVIGASI
+========================= */
+
+.navbar-sambal {
+    background-color: #b42318;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-sambal .navbar-brand {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.navbar-sambal .navbar-brand:hover {
+    color: #ffd6cc;
+}
+
+.navbar-sambal .navbar-nav {
+    margin-left: auto;
+    gap: 8px;
+}
+
+.navbar-sambal .nav-link {
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-sambal .nav-link:hover {
+    color: #ffd6cc !important;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================
+   HALAMAN
+========================= */
+
+body {
+    background-color: #fffaf5;
+    color: #292321;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+.section-title {
+    color: #a51d15;
+    font-weight: 800;
+}
+
+.hero {
+    background: linear-gradient(135deg, #8e160e, #d94824);
+    color: #ffffff;
+    padding: 90px 0;
+}
+
+.btn-sambal {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 25px;
+    background-color: #b42318;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.btn-sambal:hover {
+    background-color: #8e160e;
+    color: #ffffff;
+}
+
+.about-box {
+    background-color: #f5e4d7;
+    border-radius: 20px;
+}
+
+.service-card {
+    border: none;
+    border-radius: 16px;
+    transition: transform 0.2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+}
+
+.menu-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.menu-placeholder {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5e4d7;
+    color: #a51d15;
+    font-weight: bold;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer-sambal {
+    background-color: #292321;
+    color: #ffffff;
+    padding: 24px 0;
+}
+
+.footer-sambal small {
+    color: #ffffff;
+}
+
+.footer-sambal p {
+    color: #e5dcd8;
+}
+
+.footer-divider {
+    border-color: #74635d;
+    opacity: 0.7;
+}
+/* Kartu menu */
+.menu-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Gambar pengganti */
+.menu-placeholder {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5e4d7;
+    color: #a51d15;
+    font-weight: bold;
+}
+
+/* Pagination */
+#menu .pagination {
+    margin-bottom: 0;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+#menu .page-link {
+    color: #b42318;
+    border-radius: 6px;
+}
+
+#menu .page-item.active .page-link {
+    background-color: #b42318;
+    border-color: #b42318;
+    color: #ffffff;
+}
+
+#menu .page-item.disabled .page-link {
+    color: #999;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body.site-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar-sambal {
+    order: 0;
+    width: 100%;
+}
+
+.site-content {
+    order: 1;
+    flex: 1;
+    width: 100%;
+}
+
+.footer-sambal {
+    order: 2;
+    width: 100%;
+    margin-top: auto;
+}
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body.site-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.site-layout > nav.navbar-sambal {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    width: 100%;
+    order: 0;
+}
+
+body.site-layout > .site-content {
+    flex: 1;
+    width: 100%;
+    order: 1;
+}
+
+body.site-layout > footer.footer-sambal {
+    width: 100%;
+    margin-top: auto;
+    order: 2;
+}
+
+/* Posisi navigasi di bagian atas */
+body.site-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body.site-layout > nav.navbar-sambal {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    width: 100%;
+    order: -1;
+}
+
+body.site-layout > main.site-content {
+    flex: 1;
+    width: 100%;
+}
+
+body.site-layout > footer.footer-sambal {
+    width: 100%;
+    margin-top: auto;
+}
