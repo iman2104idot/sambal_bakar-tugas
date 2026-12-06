@@ -1,7 +1,7 @@
-<laravel-boost-guidelines>
-# Laravel Application
+<-boost-guidelines>
+#  Application
 
-This repository contains a Laravel application. Complete the following setup before working on the user's request.
+This repository contains a  application. Complete the following setup before working on the user's request.
 
 ## Prerequisites
 
@@ -36,12 +36,12 @@ After installation, ask the user to restart their terminal. If the agent needs t
 
 ## Agent Setup
 
-Install Laravel Boost from the application root before making application changes:
+Install  Boost from the application root before making application changes:
 
 ```sh
-composer require laravel/boost --dev
+composer require /boost --dev
 php artisan boost:install
 ```
 
 Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
-</laravel-boost-guidelines>
+</-boost-guidelines>
