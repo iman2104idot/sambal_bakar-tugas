@@ -7,6 +7,9 @@ use App\Http\Controllers\ArtikelController;
 use App\Http\Controllers\AdminArtikelController;
 use App\Http\Controllers\LaporanArtikelController;
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PromoController;
+use App\Http\Controllers\ServiceController;
 use App\Models\Artikel;
 use App\Models\Menu;
 
@@ -15,25 +18,21 @@ use App\Models\Menu;
 // WEBSITE PUBLIK
 // ========================================
 
-// Halaman Beranda
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
-// Halaman Menu
 Route::get('/menu', [HomeController::class, 'menu'])
     ->name('menu.index');
 
-// Detail Menu
 Route::get('/menu/{id}', [HomeController::class, 'show'])
     ->name('menu.show');
 
-// Halaman Artikel
 Route::get('/artikel', [ArtikelController::class, 'index'])
     ->name('artikel.index');
 
-// Detail Artikel
 Route::get('/artikel/{id}', [ArtikelController::class, 'show'])
     ->name('artikel.show');
+
 
 // ========================================
 // LOGIN ADMIN
@@ -47,6 +46,7 @@ Route::post('/login', [LoginController::class, 'login'])
 
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
+
 
 // ========================================
 // ADMIN DASHBOARD
@@ -64,41 +64,53 @@ Route::get('/admin', function () {
 
 })->middleware('admin')->name('admin.home');
 
+
 // ========================================
-// CRUD ARTIKEL ADMIN
+// ADMIN ARTIKEL DAN MENU
 // ========================================
 
 Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
-    // Menampilkan artikel
+
+    // CRUD MENU ADMIN
+    Route::resource('/menu', MenuController::class)
+        ->except(['show']);
+
+    // Kelola Promo & Diskon
+    Route::resource('/promo', PromoController::class)->except(['show']);
+
+    // Kelola Service
+    Route::resource('/service', ServiceController::class)->except(['show']);
+
+    // CRUD ARTIKEL ADMIN
+
     Route::get('/artikel', [AdminArtikelController::class, 'index'])
         ->name('artikel.index');
 
-    // Form tambah artikel
     Route::get('/artikel/create', [AdminArtikelController::class, 'create'])
         ->name('artikel.create');
 
-    // Menyimpan artikel
     Route::post('/artikel', [AdminArtikelController::class, 'store'])
         ->name('artikel.store');
 
-    // Form edit artikel
     Route::get('/artikel/{id}/edit', [AdminArtikelController::class, 'edit'])
         ->name('artikel.edit');
 
-    // Memperbarui artikel
     Route::put('/artikel/{id}', [AdminArtikelController::class, 'update'])
         ->name('artikel.update');
 
-    // Menghapus artikel
     Route::delete('/artikel/{id}', [AdminArtikelController::class, 'destroy'])
         ->name('artikel.destroy');
 
     Route::get('/artikel/laporan/pdf', [LaporanArtikelController::class, 'cetak'])
-    ->name('artikel.laporan');
+        ->name('artikel.laporan');
 
 });
 
-// Kelola Pengguna (Khusus Super Admin)
+
+// ========================================
+// KELOLA PENGGUNA (SUPER ADMIN)
+// ========================================
+
 Route::prefix('admin')->name('admin.')
     ->middleware(['admin', 'super_admin'])
     ->group(function () {

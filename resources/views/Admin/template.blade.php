@@ -28,6 +28,15 @@
 
         /* SIDEBAR */
         .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+        .sidebar {
             width: 250px;
             min-width: 250px;
             background: #512b1b;
@@ -79,6 +88,11 @@
         }
 
         /* KONTEN UTAMA */
+        .main-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    width: calc(100% - 250px);
+}
         .main-content {
             flex: 1;
             min-width: 0;
@@ -401,6 +415,18 @@
 
     <a href="{{ route('admin.artikel.index') }}">
         Kelola Artikel
+    </a>
+
+    <a href="{{ route('admin.menu.index') }}">
+        Kelola Menu
+    </a>
+
+    <a href="{{ route('admin.service.index') }}">
+        Kelola Service
+    </a>
+
+    <a href="{{ route('admin.promo.index') }}">
+        Kelola Promo & Diskon
     </a>
 
     {{-- Menu khusus Super Admin --}}

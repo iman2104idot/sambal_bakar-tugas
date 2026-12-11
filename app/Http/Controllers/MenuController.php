@@ -4,62 +4,83 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MenuController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $menus = Menu::latest()->paginate(10);
+        return view('Admin.Menu.index', compact('menus'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('Admin.Menu.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'nama_menu' => 'required|string|max:255',
+            'kategori' => 'required|string|max:255',
+            'deskripsi' => 'required|string',
+            'harga' => 'required|numeric|min:0',
+            'stok' => 'required|integer|min:0',
+            'gambar' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'status' => 'required|string|max:50',
+        ]);
+
+        $validated['gambar'] = $request->file('gambar')->store('produk', 'public');
+
+        Menu::create($validated);
+
+        return redirect()->route('admin.menu.index')
+            ->with('success', 'Menu berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Menu $menu)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Menu $menu)
     {
-        //
+        return view('Admin.Menu.edit', compact('menu'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Menu $menu)
     {
-        //
+        $validated = $request->validate([
+            'nama_menu' => 'required|string|max:255',
+            'kategori' => 'required|string|max:255',
+            'deskripsi' => 'required|string',
+            'harga' => 'required|numeric|min:0',
+            'stok' => 'required|integer|min:0',
+            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'status' => 'required|string|max:50',
+        ]);
+
+        if ($request->hasFile('gambar')) {
+            if ($menu->gambar) {
+                Storage::disk('public')->delete($menu->gambar);
+            }
+
+            $validated['gambar'] = $request->file('gambar')->store('produk', 'public');
+        } else {
+            unset($validated['gambar']);
+        }
+
+        $menu->update($validated);
+
+        return redirect()->route('admin.menu.index')
+            ->with('success', 'Menu berhasil diperbarui.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Menu $menu)
     {
-        //
+        if ($menu->gambar) {
+            Storage::disk('public')->delete($menu->gambar);
+        }
+
+        $menu->delete();
+
+        return redirect()->route('admin.menu.index')
+            ->with('success', 'Menu berhasil dihapus.');
     }
 }
